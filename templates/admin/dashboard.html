@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<h1>Admin Overview</h1>
+<div class="flex-grid mt-2">
+    <div class="card col">
+        <h3>Total Revenue</h3>
+        <p style="font-size: 2rem; color: #00b894;">₹{{ revenue }}</p>
+    </div>
+    <div class="card col">
+        <h3>Total Transactions</h3>
+        <p style="font-size: 2rem;">{{ total_txns }}</p>
+    </div>
+</div>
+
+<h2 class="mt-2">Recent Transactions</h2>
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Time</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Gateway Ref</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tx in txns %}
+            <tr>
+                <td>#{{ tx.id }}</td>
+                <td>{{ tx.user.first_name }} ({{ tx.user.mobile }})</td>
+                <td>{{ tx.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>₹{{ tx.total_charged }}</td>
+                <td>{{ tx.status }}</td>
+                <td><small>{{ tx.gateway_ref_id or '-' }}</small></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No transactions found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

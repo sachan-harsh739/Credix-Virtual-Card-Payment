@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="card auth-card">
+        <h2 class="text-center mb-2">KYC Verification</h2>
+        <div class="alert-info"
+            style="background: rgba(108, 92, 231, 0.1); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            <p><small><strong>MOCK MODE:</strong> Enter any PAN number. <br>OTP will be implicitly '1234'.</small></p>
+        </div>
+
+        <form method="POST" action="{{ url_for('verify_kyc') }}">
+
+            {% if step == 'verify_otp' %}
+            <!-- Step 2: Enter OTP -->
+            <div class="form-group">
+                <label>PAN Number</label>
+                <input type="text" name="pan" value="{{ pan }}" readonly
+                    style="background: rgba(255,255,255,0.1); cursor: not-allowed;">
+            </div>
+
+            <div class="form-group">
+                <label>OTP Sent to Number Linked to PAN</label>
+                <input type="text" name="otp" placeholder="Enter Mock OTP: 1234" required autofocus>
+            </div>
+            <!-- Hidden action field -->
+            <input type="hidden" name="action" value="verify">
+            <button type="submit" class="btn-primary" style="width: 100%;">Verify OTP</button>
+            <div class="text-center mt-2">
+                <a href="{{ url_for('verify_kyc') }}" style="color: var(--text-muted); font-size: 0.9rem;">Incorrect
+                    PAN? Restart</a>
+            </div>
+
+            {% else %}
+            <!-- Step 1: Enter PAN -->
+            <div class="form-group">
+                <label>PAN Number</label>
+                <input type="text" name="pan" placeholder="ABCDE1234F" style="text-transform: uppercase;" required
+                    autofocus>
+            </div>
+            <!-- Hidden action field -->
+            <input type="hidden" name="action" value="send_otp">
+            <button type="submit" class="btn-primary" style="width: 100%;">Send OTP</button>
+            {% endif %}
+
+        </form>
+    </div>
+</div>
+{% endblock %}

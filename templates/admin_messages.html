@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="margin-top: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2><i class="fas fa-inbox"></i> Contact Requests</h2>
+        <span class="badge" style="background: #2d2d3f; padding: 5px 10px; border-radius: 4px;">Total: {{
+            messages|length }}</span>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; color: #ddd;">
+            <thead>
+                <tr style="border-bottom: 2px solid #444; text-align: left;">
+                    <th style="padding: 12px;">Date</th>
+                    <th style="padding: 12px;">Name</th>
+                    <th style="padding: 12px;">Contact</th>
+                    <th style="padding: 12px;">Message</th>
+                    <th style="padding: 12px;">Status</th>
+                    <th style="padding: 12px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in messages %}
+                <tr style="border-bottom: 1px solid #333;">
+                    <td style="padding: 12px; font-size: 0.9rem;">{{ msg.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td style="padding: 12px; font-weight: bold;">{{ msg.name }}</td>
+                    <td style="padding: 12px;">
+                        <div><i class="fas fa-envelope"></i> {{ msg.email }}</div>
+                        <div><i class="fas fa-phone"></i> {{ msg.mobile }}</div>
+                    </td>
+                    <td style="padding: 12px; max-width: 300px;">{{ msg.message }}</td>
+                    <td style="padding: 12px;">
+                        <span
+                            style="padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; background: {{ '#00b894' if msg.status == 'Resolved' else '#fdcb6e' if msg.status == 'Contacted' else '#74b9ff' }}; color: #333; font-weight: bold;">
+                            {{ msg.status }}
+                        </span>
+                    </td>
+                    <td style="padding: 12px;">
+                        <a href="mailto:{{ msg.email }}" class="btn-secondary"
+                            style="padding: 5px 10px; font-size: 0.8rem;">Reply</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="padding: 20px; text-align: center; color: #777;">No valid requests found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

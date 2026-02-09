@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="user-detail-container" style="padding: 20px 0;">
+    <a href="{{ url_for('admin_users') }}" class="btn-secondary"
+        style="margin-bottom: 20px; display: inline-block;">&larr; Back to Users</a>
+
+    <!-- Header Card -->
+    <div class="card mb-2" style="background: #1e1e2f; border: 1px solid #444;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <h1 style="margin-bottom: 5px;">{{ user.first_name }} {{ user.last_name }}</h1>
+                <div style="color: #aaa;">User ID: #{{ user.id }} | Joined: {{ user.created_at.strftime('%Y-%m-%d
+                    %H:%M') }}</div>
+                <div style="margin-top: 10px;">
+                    <span class="badge"
+                        style="background: #2d2d3f; padding: 5px 10px; border-radius: 4px; margin-right: 10px;"><i
+                            class="fas fa-envelope"></i> {{ user.email }}</span>
+                    <span class="badge" style="background: #2d2d3f; padding: 5px 10px; border-radius: 4px;"><i
+                            class="fas fa-phone"></i> {{ user.mobile }}</span>
+                </div>
+            </div>
+            <div style="text-align: right;">
+                <div
+                    style="font-size: 1.2rem; font-weight: bold; color: {{ '#00b894' if user.account_status == 'Active' else '#d63031' }};">
+                    {{ user.account_status }}</div>
+                <div style="margin-top: 5px; font-size: 0.9rem;">DOB: {{ user.dob }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <!-- Left Column: Status & Proxy -->
+        <div class="col" style="flex: 1; min-width: 300px;">
+            <!-- Verification Status -->
+            <div class="card mb-2">
+                <h3><i class="fas fa-id-card"></i> Verification Status</h3>
+                <div
+                    style="margin-top: 15px; display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <span>KYC Verified</span>
+                    <strong style="color: {{ '#00b894' if user.is_verified else '#fdcb6e' }};">{{ 'YES' if
+                        user.is_verified else 'NO' }}</strong>
+                </div>
+                <div style="margin-top: 10px; display: flex; justify-content: space-between;">
+                    <span>PAN Number</span>
+                    <strong>{{ user.pan_number if user.pan_number else 'N/A' }}</strong>
+                </div>
+            </div>
+
+            <!-- Credix Proxy Info -->
+            <div class="card mb-2">
+                <h3><i class="fas fa-credit-card"></i> Credix Proxy</h3>
+                <div
+                    style="margin-top: 15px; display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <span>Status</span>
+                    <strong style="color: {{ '#6C5CE7' if user.proxy_unlocked else '#aaa' }};">{{ 'UNLOCKED' if
+                        user.proxy_unlocked else 'LOCKED' }}</strong>
+                </div>
+                <div
+                    style="margin-top: 10px; display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                    <span>Limit Assigned</span>
+                    <strong>₹{{ user.proxy_limit }}</strong>
+                </div>
+                <div style="margin-top: 10px; display: flex; justify-content: space-between;">
+                    <span>Total Spent</span>
+                    <strong>₹{{ proxy_spent }}</strong>
+                </div>
+                <div style="margin-top: 10px; display: flex; justify-content: space-between;">
+                    <span>Payment Mode</span>
+                    <strong>{{ user.proxy_payment_mode if user.proxy_payment_mode else 'N/A' }}</strong>
+                </div>
+            </div>
+
+            <!-- Activity Logs -->
+            <div class="card">
+                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                <ul style="list-style: none; padding: 0; margin-top: 10px;">
+                    {% for log in user.activity_logs[-5:]|reverse %}
+                    <li style="border-bottom: 1px solid #333; padding: 8px 0; font-size: 0.9rem;">
+                        <div style="color: #fff;">{{ log.action }}</div>
+                        <div style="color: #aaa; font-size: 0.8rem;">{{ log.timestamp.strftime('%Y-%m-%d %H:%M') }} | {{
+                            log.details }}</div>
+                    </li>
+                    {% else %}
+                    <li style="color: #777;">No activity logged.</li>
+                    {% endfor %}
+
+                    <!-- Password Update Placeholder (if generic log used) -->
+                    <li
+                        style="border-top: 1px solid #333; padding-top: 8px; margin-top: 8px; font-size: 0.85rem; color: #aaa;">
+                        Last Password Update: {{ user.password_updated_at.strftime('%Y-%m-%d %H:%M') }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Column: Payments & Messages -->
+        <div class="col" style="flex: 1.5; min-width: 400px;">
+            <!-- Payment History -->
+            <div class="card mb-2">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3><i class="fas fa-money-bill-wave"></i> Payment History</h3>
+                    <div
+                        style="background: rgba(0, 184, 148, 0.2); color: #00b894; padding: 5px 10px; border-radius: 4px;">
+                        Total: ₹{{ total_paid }}</div>
+                </div>
+                <table style="width: 100%; margin-top: 15px; font-size: 0.9rem; color: #ddd;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid #444;">
+                            <th style="padding: 8px;">Date</th>
+                            <th style="padding: 8px;">Mode</th>
+                            <th style="padding: 8px;">Method</th>
+                            <th style="padding: 8px;">Amount</th>
+                            <th style="padding: 8px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tx in user.transactions|sort(attribute='timestamp', reverse=True) %}
+                        <tr style="border-bottom: 1px solid #333;">
+                            <td style="padding: 8px;">{{ tx.timestamp.strftime('%Y-%m-%d') }}</td>
+                            <td style="padding: 8px;">{{ 'EMI' if tx.is_loan else 'Cash' }}</td>
+                            <!-- Check if is_loan field exists in Transaction or derive logic -->
+                            <td style="padding: 8px;">{{ tx.method }}</td>
+                            <td style="padding: 8px;">₹{{ tx.amount }}</td>
+                            <td style="padding: 8px;">
+                                <span
+                                    style="color: {{ '#00b894' if tx.status == 'Completed' else '#d63031' }}; font-size: 0.8rem;">
+                                    {{ tx.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" style="padding: 15px; text-align: center;">No payments found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Contact Messages -->
+            <div class="card">
+                <h3><i class="fas fa-envelope"></i> Contact Messages</h3>
+                <div style="max-height: 250px; overflow-y: auto; margin-top: 15px;">
+                    {% if user.contacts %}
+                    {% for msg in user.contacts|sort(attribute='timestamp', reverse=True) %}
+                    <div style="background: #2d2d3f; padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #aaa;">
+                            <span>{{ msg.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+                            <span style="color: {{ '#00b894' if msg.status == 'Resolved' else '#fdcb6e' }};">{{
+                                msg.status }}</span>
+                        </div>
+                        <div style="margin-top: 5px; color: #fff;">{{ msg.message }}</div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p style="text-align: center; color: #777;">No messages sent.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

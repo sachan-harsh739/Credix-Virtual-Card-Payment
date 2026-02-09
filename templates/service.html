@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 40px;">
+    <h1 class="mb-2"
+        style="font-size: 2.5rem; background: linear-gradient(45deg, #6C5CE7, #a29bfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        Our Fintech Services</h1>
+    <p class="text-muted" style="max-width: 700px; margin: 0 auto; font-size: 1.1rem;">
+        Discover a secure, controlled, and transparent financial ecosystem.
+        From flexible payments to virtual credit powered by top banks, we have it all.
+    </p>
+</div>
+
+<div class="services-grid">
+    <!-- Service 1: User Payment Dashboard -->
+    <div class="service-card">
+        <div class="icon-wrapper"><i class="fas fa-wallet"></i></div>
+        <h3>User Payment Dashboard</h3>
+        <p>The core hub for actvating your financial journey. Choose how you pay to unlock the platform's potential.</p>
+
+        <div class="features-list">
+            <span><i class="fas fa-check"></i> Cash & EMI Modes</span>
+            <span><i class="fas fa-check"></i> UPI, QR, & Debit Card</span>
+            <span><i class="fas fa-check"></i> Secure Flow</span>
+        </div>
+
+        <div class="how-it-works">
+            <strong>How It Works:</strong>
+            <ol>
+                <li>Select Cash or EMI Mode.</li>
+                <li>Complete payment via preferred method.</li>
+                <li>Activate platform services instantly.</li>
+            </ol>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn-primary full-width mt-2">Go to Dashboard</a>
+    </div>
+
+    <!-- Service 2: Credix Proxy -->
+    <div class="service-card featured">
+        <div class="badge-featured">Premium</div>
+        <div class="icon-wrapper"><i class="fas fa-credit-card"></i></div>
+        <h3>Credix Proxy</h3>
+        <p>Generate secure virtual credit cards after payment. Your spending power is linked directly to your payment
+            mode.</p>
+
+        <div class="features-list">
+            <span><i class="fas fa-check"></i> Virtual Card Generation</span>
+            <span><i class="fas fa-check"></i> Dynamic Spending Limits</span>
+            <span><i class="fas fa-check"></i> Demo OTP Verification</span>
+        </div>
+
+        <div class="how-it-works">
+            <strong>How It Works:</strong>
+            <ol>
+                <li>Proxy stays locked until payment.</li>
+                <li>System generates card upon success.</li>
+                <li>Spend securely within limits.</li>
+            </ol>
+        </div>
+        <a href="{{ url_for('proxy_dashboard') }}" class="btn-primary full-width mt-2">Activate Proxy</a>
+    </div>
+
+    <!-- Service 3: Supported Bank Cards -->
+    <div class="service-card">
+        <div class="icon-wrapper"><i class="fas fa-university"></i></div>
+        <h3>Supported Bank Cards</h3>
+        <p>We partner with top-tier banks to provide you with the most reliable virtual credit card experience.</p>
+
+        <div class="bank-list">
+            <span class="bank-tag">SBI</span>
+            <span class="bank-tag">ICICI</span>
+            <span class="bank-tag">HDFC</span>
+            <span class="bank-tag">Axis</span>
+            <span class="bank-tag">Kotak</span>
+            <span class="bank-tag">HSBC</span>
+            <span class="bank-tag">IDFC</span>
+        </div>
+
+        <div class="disclaimer-box mt-2" style="background: rgba(108, 92, 231, 0.1); color: #a29bfe;">
+            <small><i class="fas fa-info-circle"></i> Exclusive to these trusted partners.</small>
+        </div>
+    </div>
+
+    <!-- Service 4: Flexible Payment Options -->
+    <div class="service-card">
+        <div class="icon-wrapper"><i class="fas fa-sliders-h"></i></div>
+        <h3>Flexible Options</h3>
+        <p>Your convenience is our priority. Select the payment channel that fits your workflow perfectly.</p>
+
+        <div class="features-list">
+            <span><i class="fas fa-check"></i> UPI ID Integration</span>
+            <span><i class="fas fa-check"></i> Instant QR Code Scan</span>
+            <span><i class="fas fa-check"></i> Debit Card (Simulation)</span>
+        </div>
+    </div>
+
+    <!-- Service 5: EMI Activation System -->
+    <div class="service-card">
+        <div class="icon-wrapper"><i class="fas fa-calendar-check"></i></div>
+        <h3>EMI Activation</h3>
+        <p>Prefer installments? Our EMI-based activation allows you to start small and access higher limits over time.
+        </p>
+
+        <div class="features-list">
+            <span><i class="fas fa-check"></i> Min Payment ₹500</span>
+            <span><i class="fas fa-check"></i> Transparent Summary</span>
+            <span><i class="fas fa-check"></i> Boosted Credit Access</span>
+        </div>
+    </div>
+
+    <!-- Service 6: Secure Demo OTP -->
+    <div class="service-card">
+        <div class="icon-wrapper"><i class="fas fa-shield-virus"></i></div>
+        <h3>Secure Demo OTP</h3>
+        <p>Test safely with our simulated OTP environment. No real banking data is ever touched or stored.</p>
+
+        <div class="features-list">
+            <span><i class="fas fa-check"></i> Risk-Free Simulation</span>
+            <span><i class="fas fa-check"></i> Realistic Timeouts</span>
+            <span><i class="fas fa-check"></i> Instant Validation</span>
+        </div>
+
+        <div class="disclaimer-box mt-2">
+            <small><i class="fas fa-lock"></i> Training & Demo Purpose Only.</small>
+        </div>
+    </div>
+</div>
+
+<style>
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        padding: 20px 0;
+    }
+
+    .service-card {
+        background: #1e1e2f;
+        border: 1px solid #333;
+        border-radius: 16px;
+        padding: 30px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        border-color: #6C5CE7;
+    }
+
+    .service-card.featured {
+        background: linear-gradient(145deg, #1e1e2f, #2a2a45);
+        border: 1px solid #6C5CE7;
+    }
+
+    .badge-featured {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #6C5CE7;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .icon-wrapper {
+        width: 60px;
+        height: 60px;
+        background: rgba(108, 92, 231, 0.15);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: #6C5CE7;
+        margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+        margin-bottom: 10px;
+        font-size: 1.5rem;
+        color: white;
+        font-weight: 600;
+    }
+
+    .service-card p {
+        color: #b0b0c0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        flex-grow: 1;
+        margin-bottom: 20px;
+    }
+
+    .features-list {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .features-list span {
+        font-size: 0.9rem;
+        color: #dcdcdc;
+        display: flex;
+        align-items: center;
+    }
+
+    .features-list i {
+        color: #00b894;
+        margin-right: 10px;
+    }
+
+    .how-it-works {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: auto;
+        font-size: 0.9rem;
+        border: 1px dashed #444;
+    }
+
+    .how-it-works strong {
+        display: block;
+        color: #fff;
+        margin-bottom: 5px;
+    }
+
+    .how-it-works ol {
+        margin: 5px 0 0 0;
+        padding-left: 20px;
+        color: #aaa;
+    }
+
+    .disclaimer-box {
+        background: rgba(255, 118, 117, 0.1);
+        padding: 10px;
+        border-radius: 6px;
+        color: #ff7675;
+        text-align: center;
+        margin-top: auto;
+    }
+
+    .bank-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .bank-tag {
+        background: #2d2d3f;
+        border: 1px solid #444;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}

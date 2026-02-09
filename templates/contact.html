@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="contact-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1
+            style="font-size: 2.5rem; background: linear-gradient(45deg, #6C5CE7, #a29bfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            Get in Touch</h1>
+        <p class="text-muted" style="font-size: 1.1rem;">We'd love to hear from you. Securely submit your query below.
+        </p>
+    </div>
+
+    <div class="row">
+        <!-- Contact Form -->
+        <div class="col-md-8">
+            <div class="card" style="background: #1e1e2f; border: 1px solid #333; padding: 30px; border-radius: 16px;">
+                <h3 style="color: white; margin-bottom: 20px;"><i class="fas fa-envelope-open-text"></i> Send a Message
+                </h3>
+                <form action="{{ url_for('contact') }}" method="POST">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="John Doe" required
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #2d2d3f; color: white;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" name="mobile" class="form-control" placeholder="+91 98765 43210" required
+                            pattern="[0-9]{10}" title="Enter 10 digit mobile number"
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #2d2d3f; color: white;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="john@example.com" required
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #2d2d3f; color: white;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message / Query</label>
+                        <textarea name="message" class="form-control" rows="5" placeholder="How can we help you?"
+                            required
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #2d2d3f; color: white;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 10px;">Send Message</button>
+                    <p class="small text-muted mt-2 text-center"><i class="fas fa-lock"></i> Your data is stored
+                        securely.</p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Helpline Side -->
+        <div class="col-md-4">
+            <div class="card"
+                style="background: linear-gradient(145deg, #1e1e2f, #252540); border: 1px solid #6C5CE7; padding: 30px; border-radius: 16px; text-align: center;">
+                <div
+                    style="width: 70px; height: 70px; background: rgba(108, 92, 231, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #6C5CE7; font-size: 2rem;">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 style="color: white;">Helpline Support</h3>
+                <p class="text-muted" style="margin-bottom: 20px;">Need immediate assistance? Call our support team.</p>
+
+                <a href="tel:+919876543210" class="btn-primary"
+                    style="display: block; width: 100%; text-decoration: none; padding: 12px; margin-bottom: 10px; background: #00b894; border: none;">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+
+                <div style="background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 8px;">
+                    <strong style="color: white; display: block; font-size: 1.1rem;">+91-98765 43210</strong>
+                    <small class="text-muted">Available 10 AM - 7 PM</small>
+                </div>
+            </div>
+
+            <div class="card mt-4"
+                style="background: #1e1e2f; border: 1px solid #333; padding: 20px; border-radius: 16px; margin-top: 20px;">
+                <h4 style="color: #ccc; font-size: 1rem;"><i class="fas fa-map-marker-alt"></i> Office Address</h4>
+                <p class="small text-muted" style="margin: 5px 0 0;">
+                    Fintech Tower, Level 4<br>
+                    Cyber City, Gurugram<br>
+                    India - 122002
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .contact-container {
+        padding: 20px 0;
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .col-md-8 {
+        flex: 2;
+        min-width: 300px;
+    }
+
+    .col-md-4 {
+        flex: 1;
+        min-width: 280px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #ccc;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    @media(max-width: 768px) {
+        .row {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}

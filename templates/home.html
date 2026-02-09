@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-center">
+    <div class="hero-content">
+        <h1 class="hero-title">Smart & Controlled Virtual <br>Credit Card Payments Made Simple</h1>
+        <p class="hero-subtitle">
+            Experience the future of secure payments with Cash & EMI based activation.
+            A fully transparent, simulation-based platform designed for your peace of mind.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn-primary btn-lg shine-effect">Get Started <i
+                    class="fas fa-arrow-right"></i></a>
+            <a href="{{ url_for('service') }}" class="btn-secondary btn-lg">View Services</a>
+        </div>
+    </div>
+</div>
+
+<!-- Supported Bank Cards (Visual Showcase) -->
+<section class="bank-showcase mt-4">
+    <div class="section-header text-center mb-3">
+        <h2>Supported Bank Credit Cards</h2>
+        <p class="text-muted">Access premium virtual cards from top-tier trusted banks.</p>
+    </div>
+
+    <div class="card-carousel">
+        <!-- HDFC Card -->
+        <div class="visual-card hdfc-card">
+            <div class="card-top">
+                <span class="bank-logo">HDFC BANK</span>
+                <i class="fas fa-wifi"></i>
+            </div>
+            <div class="card-chip"></div>
+            <div class="card-number">
+                <span>####</span> <span>####</span> <span>####</span> <span>8821</span>
+            </div>
+            <div class="card-bottom">
+                <div class="card-holder">
+                    <span>Card Holder</span>
+                    <strong>DEMO USER</strong>
+                </div>
+                <div class="card-expiry">
+                    <span>Expires</span>
+                    <strong>12/28</strong>
+                </div>
+                <i class="fab fa-cc-mastercard brand-logo"></i>
+            </div>
+        </div>
+
+        <!-- Axis Card -->
+        <div class="visual-card axis-card">
+            <div class="card-top">
+                <span class="bank-logo">AXIS BANK</span>
+                <i class="fas fa-wifi"></i>
+            </div>
+            <div class="card-chip"></div>
+            <div class="card-number">
+                <span>####</span> <span>####</span> <span>####</span> <span>4412</span>
+            </div>
+            <div class="card-bottom">
+                <div class="card-holder">
+                    <span>Card Holder</span>
+                    <strong>DEMO USER</strong>
+                </div>
+                <div class="card-expiry">
+                    <span>Expires</span>
+                    <strong>09/27</strong>
+                </div>
+                <i class="fab fa-cc-visa brand-logo"></i>
+            </div>
+        </div>
+
+        <!-- ICICI Card -->
+        <div class="visual-card icici-card">
+            <div class="card-top">
+                <span class="bank-logo">ICICI Bank</span>
+                <i class="fas fa-wifi"></i>
+            </div>
+            <div class="card-chip"></div>
+            <div class="card-number">
+                <span>####</span> <span>####</span> <span>####</span> <span>7090</span>
+            </div>
+            <div class="card-bottom">
+                <div class="card-holder">
+                    <span>Card Holder</span>
+                    <strong>DEMO USER</strong>
+                </div>
+                <div class="card-expiry">
+                    <span>Expires</span>
+                    <strong>05/29</strong>
+                </div>
+                <i class="fab fa-cc-visa brand-logo"></i>
+            </div>
+        </div>
+
+        <!-- SBI Card -->
+        <div class="visual-card sbi-card">
+            <div class="card-top">
+                <span class="bank-logo">SBI Card</span>
+                <i class="fas fa-wifi"></i>
+            </div>
+            <div class="card-chip"></div>
+            <div class="card-number">
+                <span>####</span> <span>####</span> <span>####</span> <span>3321</span>
+            </div>
+            <div class="card-bottom">
+                <div class="card-holder">
+                    <span>Card Holder</span>
+                    <strong>DEMO USER</strong>
+                </div>
+                <div class="card-expiry">
+                    <span>Expires</span>
+                    <strong>11/26</strong>
+                </div>
+                <i class="fab fa-cc-amex brand-logo"></i>
+            </div>
+        </div>
+
+        <!-- IDBI Bank -->
+        <div class="visual-card idbi-card">
+            <div class="card-top">
+                <span class="bank-logo">IDBI BANK</span>
+                <i class="fas fa-wifi"></i>
+            </div>
+            <div class="card-chip"></div>
+            <div class="card-number">
+                <span>####</span> <span>####</span> <span>####</span> <span>6654</span>
+            </div>
+            <div class="card-bottom">
+                <div class="card-holder">
+                    <span>Card Holder</span>
+                    <strong>DEMO USER</strong>
+                </div>
+                <div class="card-expiry">
+                    <span>Expires</span>
+                    <strong>04/30</strong>
+                </div>
+                <i class="fab fa-cc-mastercard brand-logo"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works mt-4">
+    <div class="section-header text-center mb-3">
+        <h2>How It Works</h2>
+        <p class="text-muted">A simple 5-step process to financial freedom.</p>
+    </div>
+
+    <div class="steps-container">
+        <div class="step-box">
+            <div class="step-icon"><i class="fas fa-hand-holding-usd"></i></div>
+            <h4>1. Select Mode</h4>
+            <p>Choose Cash or EMI Mode.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+
+        <div class="step-box">
+            <div class="step-icon"><i class="fas fa-qrcode"></i></div>
+            <h4>2. Payment</h4>
+            <p>Pay via UPI, QR, or Card.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+
+        <div class="step-box">
+            <div class="step-icon"><i class="fas fa-unlock-alt"></i></div>
+            <h4>3. Activate</h4>
+            <p>Credix Proxy Unlocks.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+
+        <div class="step-box">
+            <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+            <h4>4. Generate</h4>
+            <p>Get Virtual Card.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+
+        <div class="step-box">
+            <div class="step-icon"><i class="fas fa-shopping-bag"></i></div>
+            <h4>5. Spend</h4>
+            <p>Shop within limits.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Key Features -->
+<section class="features-section mt-4">
+    <div class="section-header text-center mb-3">
+        <h2>Key Features</h2>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-sliders-h"></i>
+            <h3>Controlled Limits</h3>
+            <p>Your spending is strictly capped by your payment, ensuring zero risk of overspending.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-percent"></i>
+            <h3>Flexible EMI</h3>
+            <p>Start with a small down payment and unlock higher credit limits instantly.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-shield-virus"></i>
+            <h3>Demo Security</h3>
+            <p>All sensitive OTPs and flows are simulated for a safe testing environment.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-wallet"></i>
+            <h3>Multi-Gateway</h3>
+            <p>Support for UPI, QR, and Debit Card simulation for versatile access.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Trust & Transparency -->
+<section class="trust-section mt-4 text-center">
+    <div class="trust-box">
+        <i class="fas fa-shield-alt trust-icon"></i>
+        <h2>Trust & Transparency</h2>
+        <p class="trust-text">
+            We believe in complete transparency. Our platform operates on a
+            <strong>Simulation-First</strong> approach, meaning no real banking OTPs or sensitive
+            card data are ever stored or misused. Every transaction is a controlled demo
+            designed to empower you with virtual credit capabilities safely.
+        </p>
+        <div class="trust-badges">
+            <span><i class="fas fa-check-circle"></i> No Hidden Fees</span>
+            <span><i class="fas fa-check-circle"></i> Instant Activation</span>
+            <span><i class="fas fa-check-circle"></i> Secure Logic</span>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta-section text-center mt-4 mb-4">
+    <h2>Ready to Experience Control?</h2>
+    <p class="mb-2">Join thousands of users simplifying their payments today.</p>
+    <a href="{{ url_for('dashboard') }}" class="btn-primary btn-lg shine-effect">Activate Your Card</a>
+</section>
+
+{% endblock %}

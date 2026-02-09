@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-2">My Dashboard</h1>
+
+<div class="dashboard-grid">
+    <!-- User Profile & Verification Status -->
+    <div class="card profile-card">
+        <h3>Profile Info</h3>
+
+        <!-- Profile Picture Section -->
+        <div class="profile-header" style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+            <div class="profile-pic-wrapper" style="position: relative; width: 2cm; height: 2cm;">
+                <img src="{{ url_for('static', filename='profile_pics/' + user.profile_pic) }}" alt="Profile"
+                    class="profile-pic"
+                    style="width: 2cm; height: 2cm; border-radius: 50%; object-fit: cover; border: 2px solid #6C5CE7;">
+                <form action="{{ url_for('upload_profile_pic') }}" method="POST" enctype="multipart/form-data"
+                    id="profile-upload-form">
+                    <label for="profile_pic_input" class="upload-icon"
+                        style="position: absolute; bottom: 0; right: 0; width: 24px; height: 24px; font-size: 12px; background: #6C5CE7; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #1e1e2f; cursor: pointer;">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                    <input type="file" name="profile_pic" id="profile_pic_input"
+                        onchange="document.getElementById('profile-upload-form').submit()" style="display: none;"
+                        accept="image/*">
+                </form>
+            </div>
+            <div>
+                <p style="font-size: 1.1rem; font-weight: bold; margin: 0;">{{ user.first_name }} {{ user.last_name }}
+                </p>
+                <p class="text-muted" style="margin: 0; font-size: 0.9rem;">{{ user.mobile }}</p>
+            </div>
+        </div>
+
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <div class="verification-status mt-2">
+            {% if user.is_verified %}
+            <div class="badge success"><i class="fas fa-check-circle"></i> KYC Verified</div>
+            <p class="small text-muted">PAN: {{ user.pan_number }}</p>
+            {% else %}
+            <div class="badge error"><i class="fas fa-times-circle"></i> Not Verified</div>
+            <p class="mt-2">Enable payments by completing KYC.</p>
+            <a href="{{ url_for('verify_kyc') }}" class="btn-primary mt-2" style="display:inline-block;">Verify Now</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- User Payments Section -->
+    <div class="card payment-card mt-2">
+        <h3>User Payments</h3>
+        {% if user.is_verified %}
+
+        <div class="tabs main-tabs">
+            <button class="tab-btn active" onclick="switchMainTab('cash')"><i class="fas fa-money-bill-wave"></i> Cash
+                Mode</button>
+            <button class="tab-btn" onclick="switchMainTab('emi')"><i class="fas fa-calendar-alt"></i> EMI Mode</button>
+        </div>
+
+        <div class="alert {{ 'success' if user.proxy_unlocked else 'warning' }}">
+            Status: <strong>{{ 'ACTIVE' if user.proxy_unlocked else 'LOCKED' }}</strong>
+            {% if user.proxy_unlocked %}
+            - Limit: ₹{{ user.proxy_limit }} ({{ user.proxy_payment_mode }})
+            {% endif %}
+        </div>
+
+        <!-- ================= CASH MODE ================= -->
+        <div id="main-tab-cash" class="main-tab-content active">
+            <div class="sub-tabs">
+                <button class="sub-btn active" onclick="switchSubTab('cash', 'upi')">UPI ID</button>
+                <button class="sub-btn" onclick="switchSubTab('cash', 'qr')">QR Code</button>
+                <button class="sub-btn" onclick="switchSubTab('cash', 'card')">Debit Card</button>
+            </div>
+
+            <!-- Cash: UPI -->
+            <div id="cash-upi" class="sub-content active">
+                <form action="{{ url_for('process_payment', method='upi') }}" method="POST">
+                    <input type="hidden" name="mode" value="cash">
+                    <div class="form-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" name="amount" placeholder="e.g. 2000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>UPI ID</label>
+                        <input type="text" name="merchant" placeholder="user@bank" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Pay via UPI</button>
+                </form>
+            </div>
+
+            <!-- Cash: QR -->
+            <div id="cash-qr" class="sub-content text-center">
+                <h4>Scan to Pay</h4>
+                <img src="{{ url_for('static', filename='images/upi_qr_mock.png') }}" class="qr-code"
+                    style="width:150px;">
+                <p class="small text-muted">Scan with any app</p>
+                <form action="{{ url_for('process_payment', method='qr') }}" method="POST">
+                    <input type="hidden" name="mode" value="cash">
+                    <div class="form-group text-left">
+                        <label>Enter Amount Scanned (₹)</label>
+                        <input type="number" name="amount" placeholder="e.g. 2000" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">I Have Paid</button>
+                </form>
+            </div>
+
+            <!-- Cash: Debit Card -->
+            <div id="cash-card" class="sub-content">
+                <form id="cashDebitForm" onsubmit="event.preventDefault(); initiateDebitPayment('cash');">
+                    <input type="hidden" name="mode" value="cash">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" name="card_number" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Expiry</label><input type="text" name="expiry"
+                                placeholder="MM/YY" required></div>
+                        <div class="form-group"><label>CVV</label><input type="password" name="cvv" placeholder="123"
+                                required></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" name="amount" placeholder="e.g. 2000" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Pay Securely</button>
+                </form>
+                <!-- OTP Section for Cash -->
+                <div id="cashOtpSection" style="display:none; text-align:center; margin-top:15px;">
+                    <input type="text" id="cashOtpInput" placeholder="Enter OTP (1234)"
+                        class="form-control text-center">
+                    <button onclick="verifyDebitOtp('cash')" class="btn-primary mt-2">Verify OTP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= EMI MODE ================= -->
+        <div id="main-tab-emi" class="main-tab-content">
+            <div class="alert warning small"><i class="fas fa-info-circle"></i> Minimum Payment: ₹500</div>
+            <div class="sub-tabs">
+                <button class="sub-btn active" onclick="switchSubTab('emi', 'upi')">UPI ID</button>
+                <button class="sub-btn" onclick="switchSubTab('emi', 'qr')">QR Code</button>
+                <button class="sub-btn" onclick="switchSubTab('emi', 'card')">Debit Card</button>
+            </div>
+
+            <!-- EMI: UPI -->
+            <div id="emi-upi" class="sub-content active">
+                <form action="{{ url_for('process_payment', method='upi') }}" method="POST"
+                    onsubmit="return validateMinAmount(this)">
+                    <input type="hidden" name="mode" value="emi">
+                    <div class="form-group">
+                        <label>Down Payment (Min ₹500)</label>
+                        <input type="number" name="amount" placeholder="e.g. 500" required min="500">
+                    </div>
+                    <div class="form-group">
+                        <label>UPI ID</label>
+                        <input type="text" name="merchant" placeholder="user@bank" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Pay EMI via UPI</button>
+                </form>
+            </div>
+
+            <!-- EMI: QR -->
+            <div id="emi-qr" class="sub-content text-center">
+                <h4>Scan to Pay EMI</h4>
+                <img src="{{ url_for('static', filename='images/upi_qr_mock.png') }}" class="qr-code"
+                    style="width:150px;">
+                <form action="{{ url_for('process_payment', method='qr') }}" method="POST"
+                    onsubmit="return validateMinAmount(this)">
+                    <input type="hidden" name="mode" value="emi">
+                    <div class="form-group text-left">
+                        <label>Amount Scanned (Min ₹500)</label>
+                        <input type="number" name="amount" placeholder="e.g. 500" required min="500">
+                    </div>
+                    <button type="submit" class="btn-primary full-width">I Have Paid</button>
+                </form>
+            </div>
+
+            <!-- EMI: Debit Card -->
+            <div id="emi-card" class="sub-content">
+                <form id="emiDebitForm" onsubmit="event.preventDefault(); initiateDebitPayment('emi');">
+                    <input type="hidden" name="mode" value="emi">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" name="card_number" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Expiry</label><input type="text" name="expiry"
+                                placeholder="MM/YY" required></div>
+                        <div class="form-group"><label>CVV</label><input type="password" name="cvv" placeholder="123"
+                                required></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (Min ₹500)</label>
+                        <input type="number" name="amount" placeholder="e.g. 500" required min="500">
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Pay Securely</button>
+                </form>
+                <!-- OTP Section for EMI -->
+                <div id="emiOtpSection" style="display:none; text-align:center; margin-top:15px;">
+                    <input type="text" id="emiOtpInput" placeholder="Enter OTP (1234)" class="form-control text-center">
+                    <button onclick="verifyDebitOtp('emi')" class="btn-primary mt-2">Verify OTP</button>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="locked-overlay">
+            <i class="fas fa-lock fa-2x"></i>
+            <p>Complete Verification to access payments</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Order History Table -->
+    <div class="card mt-2">
+        <h3>Order History</h3>
+        {% if user.transactions %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Merchant / Type</th>
+                        <th>Method / Bank</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tx in user.transactions %}
+                    <tr>
+                        <td>{{ tx.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ tx.merchant or 'N/A' }}</td>
+                        <td>{{ tx.method }} <small class="text-muted">({{ tx.bank_ref or 'N/A' }})</small></td>
+                        <td class="amount-debit">
+                            -₹{{ tx.total_charged }}
+                        </td>
+                        <td><span class="status {{ tx.status.lower() }}">{{ tx.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted mt-2">No transaction history found.</p>
+        {% endif %}
+    </div>
+
+    <!-- Payment Trigger Images (Trust Indicators) - Moved to Bottom -->
+    <div class="partners-section mt-2"
+        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <!-- Left: Cards -->
+        <div style="flex: 1; text-align: left;">
+            <img src="{{ url_for('static', filename='images/uploaded_cards.png') }}" alt="Pay via Card"
+                style="max-width: 320px; width: 100%; border-radius: 12px; opacity: 0.9;">
+        </div>
+        <!-- Center: Major Banks Collage -->
+        <div style="flex: 1; text-align: center;">
+            <img src="{{ url_for('static', filename='images/major_banks_photos_collage.png') }}" alt="Major Banks"
+                style="max-width: 320px; width: 100%; border-radius: 12px; opacity: 0.9;">
+        </div>
+        <!-- Right: Banks -->
+        <div style="flex: 1; text-align: right;">
+            <img src="{{ url_for('static', filename='images/uploaded_banks.png') }}" alt="Payment Partners"
+                style="max-width: 320px; width: 100%; border-radius: 12px; opacity: 0.9;">
+        </div>
+    </div>
+
+    <style>
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #444;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #aaa;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            flex: 1;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #6C5CE7;
+            border-bottom: 2px solid #6C5CE7;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .full-width {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Colors */
+        .amount-debit {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .qr-code {
+            width: 4cm;
+            height: 4cm;
+            object-fit: contain;
+        }
+
+        /* Updated Tabs Styles */
+        .sub-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .sub-btn {
+            background: none;
+            border: none;
+            color: #777;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .sub-btn.active {
+            color: #6C5CE7;
+            font-weight: bold;
+            border-bottom: 2px solid #6C5CE7;
+        }
+
+        .sub-content {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .sub-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .main-tab-content {
+            display: none;
+        }
+
+        .main-tab-content.active {
+            display: block;
+        }
+    </style>
+
+    <script>
+        function switchMainTab(mode) {
+            document.querySelectorAll('.main-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.main-tabs .tab-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById('main-tab-' + mode).classList.add('active');
+            // Highlight button logic
+            if (mode === 'cash') document.querySelectorAll('.main-tabs .tab-btn')[0].classList.add('active');
+            if (mode === 'emi') document.querySelectorAll('.main-tabs .tab-btn')[1].classList.add('active');
+
+            // Activate the first sub-tab for the newly selected main tab
+            const firstSubBtn = document.getElementById('main-tab-' + mode).querySelector('.sub-btn');
+            if (firstSubBtn) {
+                firstSubBtn.click();
+            }
+        }
+
+        function switchSubTab(mode, sub) {
+            const parent = document.getElementById('main-tab-' + mode);
+            parent.querySelectorAll('.sub-content').forEach(el => el.classList.remove('active'));
+            parent.querySelectorAll('.sub-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(mode + '-' + sub).classList.add('active');
+            // Find button text matches? Simplistic approach:
+            const btns = parent.querySelectorAll('.sub-btn');
+            if (sub === 'upi') btns[0].classList.add('active');
+            if (sub === 'qr') btns[1].classList.add('active');
+            if (sub === 'card') btns[2].classList.add('active');
+        }
+
+        function validateMinAmount(form) {
+            const amt = parseFloat(form.amount.value);
+            if (amt < 500) {
+                alert("This mode requires minimum ₹500 payment.");
+                return false;
+            }
+            return true;
+        }
+
+        function initiateDebitPayment(mode) {
+            const formId = mode + 'DebitForm';
+            const form = document.getElementById(formId);
+            const formData = new FormData(form);
+
+            // Validate EMI Min Amount
+            if (mode === 'emi' && parseFloat(formData.get('amount')) < 500) {
+                alert("EMI Debit Card payment requires minimum ₹500.");
+                return;
+            }
+
+            fetch("{{ url_for('send_payment_otp') }}", {
+                method: 'POST',
+                credentials: 'include',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    form.style.display = 'none';
+                    document.getElementById(mode + 'OtpSection').style.display = 'block';
+                    document.getElementById(mode + 'OtpInput').focus();
+                } else {
+                    alert('Error processing card mock.');
+                }
+            });
+        }
+
+        function verifyDebitOtp(mode) {
+            const otp = document.getElementById(mode + 'OtpInput').value;
+            const formData = new FormData();
+            formData.append('otp', otp);
+            // Session already has the mode from initiate
+
+            fetch("{{ url_for('verify_payment_otp') }}", {
+                method: 'POST',
+                credentials: 'include',
+                body: formData
+            }).then(async response => {
+                const text = await response.text();
+                if (text === 'success') {
+                    window.location.reload();
+                } else {
+                    alert('Invalid OTP. Try again.');
+                }
+            });
+        }
+    </script>
+    {% endblock %}

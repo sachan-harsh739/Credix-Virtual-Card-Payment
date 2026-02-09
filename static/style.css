@@ -1,0 +1,564 @@
+:root {
+    --primary-color: #6C5CE7;
+    --secondary-color: #00CEC9;
+    --bg-color: #0c0c0c;
+    --card-bg: #1e1e1e;
+    --text-color: #f1f1f1;
+    --text-muted: #a0a0a0;
+    --success: #00b894;
+    --error: #d63031;
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background: rgba(12, 12, 12, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.nav-links a {
+    margin-left: 2rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.nav-links a:hover {
+    color: var(--text-color);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.5);
+}
+
+.btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-color);
+}
+
+/* Container */
+.container {
+    padding: 2rem 5%;
+    min-height: 80vh;
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-family: inherit;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: 1rem;
+}
+
+.flash {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.flash.success {
+    border-left: 4px solid var(--success);
+    background: rgba(0, 184, 148, 0.1);
+}
+
+.flash.error {
+    border-left: 4px solid var(--error);
+    background: rgba(214, 48, 49, 0.1);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 3rem;
+}
+
+/* Utility */
+.text-center {
+    text-align: center;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.flex-grid {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.col {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Dashboard Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+    color: var(--text-muted);
+}
+
+/* Bank Cards Section */
+.bank-card {
+    text-align: center;
+    transition: transform 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bank-card:hover {
+    transform: translateY(-5px);
+}
+
+.bank-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.bank-card p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* Bank Specific Gradients */
+.bank-card.hdfc {
+    background: linear-gradient(135deg, #004c8f, #001b33);
+}
+
+.bank-card.axis {
+    background: linear-gradient(135deg, #97144d, #5a0b2e);
+}
+
+.bank-card.icici {
+    background: linear-gradient(135deg, #f37021, #8f3400);
+}
+
+.bank-card.sbi {
+    background: linear-gradient(135deg, #2e8bc0, #005a87);
+}
+
+.bank-card.idbi {
+    background: linear-gradient(135deg, #098b6e, #034b3b);
+}
+
+/* Force partners to be in one line */
+.partners .flex-grid {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    /* Aligns items to start for scrolling */
+    padding-bottom: 20px;
+    /* Space for scrollbar */
+}
+
+/* Optional: hide scrollbar for cleaner look if desired, but functionality first */
+.partners .flex-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+
+
+/* Profile Pic Styles */
+.profile-pic {
+    width: 2cm;
+    height: 2cm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #6C5CE7;
+    display: block;
+}
+
+.upload-icon {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #6C5CE7;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    border: 2px solid #1e1e2f;
+    transition: transform 0.2s;
+}
+
+.upload-icon:hover {
+    transform: scale(1.1);
+}
+
+/* --- New Home Page Redesign Styles --- */
+
+/* Hero Section */
+.hero-section {
+    padding: 80px 20px;
+    background: radial-gradient(circle at center, rgba(108, 92, 231, 0.1) 0%, transparent 70%);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+/* Visual Card Showcase */
+.card-carousel {
+    display: flex;
+    overflow-x: auto;
+    padding: 30px 10px;
+    gap: 30px;
+    justify-content: flex-start;
+    /* Alignment for scroll */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.card-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.visual-card {
+    min-width: 320px;
+    height: 200px;
+    border-radius: 16px;
+    padding: 25px;
+    color: white;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.visual-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    z-index: 2;
+}
+
+/* Card Gradients */
+.hdfc-card {
+    background: linear-gradient(135deg, #004c8f, #002e5b);
+}
+
+.axis-card {
+    background: linear-gradient(135deg, #97144d, #5a0b2e);
+}
+
+.icici-card {
+    background: linear-gradient(135deg, #f37021, #c44900);
+}
+
+.sbi-card {
+    background: linear-gradient(135deg, #2e8bc0, #005a87);
+}
+
+.idbi-card {
+    background: linear-gradient(135deg, #098b6e, #034b3b);
+}
+
+/* Card Internals */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.card-chip {
+    width: 50px;
+    height: 35px;
+    background: linear-gradient(135deg, #ffd700, #e6ac00);
+    border-radius: 6px;
+    margin-top: 15px;
+    position: relative;
+    opacity: 0.9;
+}
+
+.card-number {
+    font-family: 'Courier New', monospace;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    margin-top: auto;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.card-holder,
+.card-expiry {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.card-holder strong,
+.card-expiry strong {
+    display: block;
+    font-size: 0.95rem;
+    color: white;
+    margin-top: 2px;
+}
+
+.brand-logo {
+    font-size: 2.5rem;
+    opacity: 0.9;
+}
+
+/* How It Works Steps */
+.steps-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.step-box {
+    text-align: center;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    flex: 1;
+    min-width: 140px;
+    max-width: 200px;
+}
+
+.step-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.step-arrow {
+    font-size: 1.5rem;
+    color: #444;
+}
+
+@media(max-width: 768px) {
+    .step-arrow {
+        display: none;
+    }
+
+    .steps-container {
+        gap: 20px;
+    }
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.feature-card {
+    background: #1e1e2f;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    border-color: var(--primary-color);
+}
+
+.feature-card i {
+    font-size: 2.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+/* Trust Section */
+.trust-section {
+    padding: 40px;
+    background: rgba(108, 92, 231, 0.05);
+    /* very light primary tint */
+    border-radius: 20px;
+    border: 1px dashed rgba(108, 92, 231, 0.3);
+}
+
+.trust-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.trust-text {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 1.1rem;
+    color: #ccc;
+}
+
+.trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.trust-badges span {
+    background: rgba(0, 184, 148, 0.1);
+    color: #00b894;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.shine-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine-effect::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(to bottom right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0) 40%,
+            rgba(255, 255, 255, 0.4) 50%,
+            rgba(255, 255, 255, 0) 60%,
+            rgba(255, 255, 255, 0) 100%);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
